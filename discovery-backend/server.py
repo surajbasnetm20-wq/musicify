@@ -2,11 +2,22 @@ import os,re
 from flask import Flask,request,jsonify
 from ytmusicapi import YTMusic
 app=Flask(__name__)
-ORIGIN=os.getenv('MUSICIFY_ORIGIN','https://musicify.surajbasnetm20.workers.dev')
+ALLOWED_ORIGINS = {
+    origin.strip().rstrip("/")
+    for origin in os.getenv(
+        "MUSICIFY_ORIGIN",
+        "https://musicify.surajbasnetm20.workers.dev"
+    ).split(",")
+    if origin.strip()
+}
+
 @app.after_request
 def cors(r):
-    if request.headers.get('Origin')==ORIGIN:r.headers['Access-Control-Allow-Origin']=ORIGIN
-    r.headers['Vary']='Origin';return r
+    origin = request.headers.get("Origin", "")
+    if origin in ALLOWED_ORIGINS:
+        r.headers["Access-Control-Allow-Origin"] = origin
+    r.vary.add("Origin")
+    return r
 
 def client():return YTMusic()
 def tracks(rows):

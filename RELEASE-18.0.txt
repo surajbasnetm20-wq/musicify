@@ -1,0 +1,83 @@
+Musicify v18.0.0 — Ultimate Stable Release
+=========================================
+
+Release Date: 28 December 2026
+Build: 20261127-180
+Channel: Stable (Preview → Stable transition)
+
+OVERVIEW
+--------
+This release consolidates 45+ versioned patch files into a clean, maintainable architecture. The codebase now has:
+- Single source of truth for each feature
+- Eliminated CSS conflicts
+- Improved search reliability
+- Preserved all premium features
+
+KEY FIXES
+---------
+1. Jamendo Search Workaround
+   - Issue: Jamendo API returns 0 results for searches
+   - Fix: Fallback to unfiltered tracks when search is empty
+   - User action: Get personal Jamendo API key for better results
+
+2. Duplicate Track Prevention
+   - Implemented NFKC normalization for consistent title/artist comparison
+   - Deduplication across Audius and Jamendo now works correctly
+
+3. Search Ranking
+   - Exact song/artist matches prioritized (score 200/190)
+   - Phonetic matching for Nepali/Hindi transliteration
+   - Typo tolerance via Levenshtein distance
+
+4. Service Worker
+   - Updated cache version to v18.0
+   - Cleaned asset list for faster updates
+
+FEATURES PRESERVED
+------------------
+✓ AI DJ – mood/genre-based track generation
+✓ Smart Radio – continuous personalized playback
+✓ Lyrics – LRCLIB with synced scrolling
+✓ Jam & Connect – shared listening with Supabase
+✓ Offline Download – IndexedDB-based import
+✓ Driving Mode – large controls, minimal UI
+✓ Sleep Timer – automatic pause
+✓ Charts – Audius trending + regional discovery
+✓ Playlists – create, manage, share
+✓ Favorites – heart-button quick save
+
+DEPLOYMENT INSTRUCTIONS
+-----------------------
+1. Download this ZIP
+2. Extract to C:\Musicify\musicify
+3. Open GitHub Desktop
+4. Commit changes with message "Release v18.0.0 - Consolidated architecture"
+5. Push to origin
+6. Cloudflare Workers auto-deploys
+7. On iPhone: refresh PWA (pull to refresh or swipe up from home screen)
+
+DATA PRESERVATION
+-----------------
+Existing user data is preserved across updates:
+- Playlists: localStorage 'lists'
+- Favorites: localStorage 'fav'
+- Downloads: IndexedDB 'pulse'
+- Settings: localStorage
+
+KNOWN LIMITATIONS
+-----------------
+1. Jamendo search requires API key registration
+2. YouTube Music shows discovery results only (no built-in audio)
+3. Internet Archive limited to CC-licensed content
+
+ROLLBACK
+--------
+If issues occur:
+git checkout v17.5.0-ultimate-pro-preview
+
+MUSIC PROVIDERS
+---------------
+Audius – Primary free audio source (tested, reliable)
+Jamendo – Secondary source (requires API key for full search)
+Internet Archive – CC-licensed tracks only
+YouTube Music – Discovery only (backend via Render)

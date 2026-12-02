@@ -1,1 +1,82 @@
-const CACHE='pulse-musicify-v77-audio177';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','index.html','app.js','advanced.js','youtube.js','manifest.json','icon.png','premium.css','premium.js','ultra.js','jam.js','jam-qr.js','smart.js','polish.js','discovery84.js','audius841.js','clean85.js','smart86.js','catalogue87.js','global89.js','lyrics90.js','audio91.js','dna92.js','dj93.js','mix94.js','providers95.js','connect96.js','design100.js','design100.css','signature.css','signature.js','lyrics101.js','performance105.js','ultimate109.js','dashboard110.js','dashboard110.css','experience111.js','experience111.css','playlist112.js','playlist112.css','intelligence120.js','intelligence120.css','world122.js','world122.css','music123.js','final130.js','background132.js','stream140.js','reliability141.js','intelligence142.js','intelligence142.css','version.json','playback143.js','discovery144.js','player145.js','free147.js','clean148.js','clean148.css','discovery149.js','discovery149.css','premium150.js','premium150.css','taste151.js','taste151.css','ultimate170.js','ultimate170.css','features171.js','features171.css','search175.js','pro175.js','pro175.css','audio177.js'])).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('pulse-musicify-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&e.request.url.startsWith(self.registration.scope))e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});
+const CACHE_NAME = 'musicify-v2.0.0';
+const STATIC_ASSETS = [
+  './',
+  'index.html',
+  'manifest.json',
+  'css/style.css',
+  'js/app.js',
+  'js/audio-engine.js',
+  'js/offline-storage.js',
+  'js/music-providers.js',
+  'js/ui-components.js',
+  'icons/icon.svg',
+];
+
+// Install event - cache static assets
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(STATIC_ASSETS))
+      .catch((err) => {
+        console.error('Service worker install failed:', err);
+        self.skipWaiting();
+      })
+  );
+  self.skipWaiting();
+});
+
+// Activate event - clean up old caches
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((cacheNames) => {
+        return Promise.all(
+          cacheNames.filter((cacheName) => {
+            return cacheName.startsWith('musicify-') && cacheName !== CACHE_NAME;
+          }).map((cacheName) => caches.delete(cacheName))
+        );
+      })
+      .then(() => self.clients.claim())
+  );
+});
+
+// Fetch event - serve cached assets, network fallback
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+
+  const url = new URL(event.request.url);
+  if (url.hostname !== location.hostname) return;
+
+  event.respondWith(
+    caches.match(event.request)
+      .then((cachedResponse) => {
+        if (cachedResponse) return cachedResponse;
+        return fetch(event.request)
+          .then((response) => {
+            if (response.status === 200 && response.type === 'basic') {
+              const responseClone = response.clone();
+              caches.open(CACHE_NAME).then((cache) => {
+                cache.put(event.request, responseClone);
+              });
+            }
+            return response;
+          });
+      })
+      .catch(() => {
+        if (event.request.mode === 'navigate') {
+          return caches.match('index.html');
+        }
+      })
+  );
+});
+
+// Background sync for downloads
+self.addEventListener('sync', (event) => {
+  if (event.tag === 'musicify-downloads') {
+    event.waitUntil(syncPendingDownloads());
+  }
+});
+
+async function syncPendingDownloads() {
+  console.log('Syncing pending downloads...');
+}

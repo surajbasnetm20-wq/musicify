@@ -1,2 +1,710 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#101311"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Musicify"><title>Musicify</title><style>
-*{box-sizing:border-box}body{margin:0;background:#101311;color:#f4f5ff;font:16px system-ui;padding:24px 18px 200px}main{max-width:850px;margin:auto}h1{font-size:34px;letter-spacing:-2px;margin:8px 0}small{color:#a9acc3}button,input,select{font:inherit;color:inherit;background:#25283a;border:0;border-radius:12px;padding:12px;margin:3px}button{cursor:pointer}button.active,.primary{background:#39ef78;color:#14200d;font-weight:bold}input{max-width:100%}section{background:#191c2a;border:1px solid #30344a;border-radius:22px;padding:16px;margin:16px 0}.hero{background:linear-gradient(125deg,#34336d,#1d483e);padding:26px}.track{display:flex;align-items:center;gap:10px;border-bottom:1px solid #30344a;padding:10px 0}.track img{width:48px;height:48px;border-radius:10px;object-fit:cover}.track div{flex:1;overflow-wrap:anywhere}.dock{position:fixed;bottom:0;left:0;right:0;background:#191c2a;border-top:1px solid #40445b;padding:12px 16px calc(12px + env(safe-area-inset-bottom));text-align:center;z-index:5}.dock input{width:min(95%,650px);padding:0;accent-color:#39ef78}.dock button{padding:10px 15px}.bars{display:flex;gap:4px;align-items:center;height:40px}.bars i{width:6px;background:#39ef78;border-radius:8px;height:12px}.playing .bars i{animation:pulse .7s infinite alternate}.bars i:nth-child(2n){animation-delay:.3s;height:28px}@keyframes pulse{to{height:38px}}.drive .track{font-size:22px}.drive button{min-height:52px}a{color:#39ef78}#status{color:#c2d7ac;overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap}label{display:block;margin:8px 0}</style><link rel="stylesheet" href="premium.css"><style>html,body{touch-action:pan-x pan-y;overscroll-behavior-x:none;-webkit-text-size-adjust:100%}input,textarea,select{font-size:16px!important}button,a{touch-action:manipulation}</style><script>for(const name of ['gesturestart','gesturechange','gestureend']) document.addEventListener(name,e=>{if(e.cancelable)e.preventDefault()},{passive:false});document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});document.addEventListener('dblclick',e=>{if(!e.target.closest('input,textarea,[contenteditable]')&&e.cancelable)e.preventDefault()},{passive:false});</script><link rel="stylesheet" href="design100.css"><link rel="stylesheet" href="signature.css"><link rel="stylesheet" href="dashboard110.css"><link rel="stylesheet" href="experience111.css"><link rel="stylesheet" href="playlist112.css"><link rel="stylesheet" href="intelligence120.css"><link rel="stylesheet" href="world122.css"><link rel="stylesheet" href="intelligence142.css"><link rel="stylesheet" href="clean148.css"><link rel="stylesheet" href="discovery149.css"><link rel="stylesheet" href="premium150.css"><link rel="stylesheet" href="taste151.css"><link rel="stylesheet" href="ultimate170.css"><link rel="stylesheet" href="features171.css"><link rel="stylesheet" href="pro175.css"></head><body><main><small>YOUR MUSIC. YOUR WORLD.</small><h1 style="display:flex;align-items:center;gap:10px"><img src="icon.png" alt="" width="48" height="48" style="border-radius:12px">Musicify<span style="color:#39ef78">.</span></h1><nav id="nav"></nav><section class="hero"><small>PERSONAL SOUND SYSTEM</small><h2 id="headline">Find your frequency.</h2><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Online discovery · Offline collection</p></section><div id="panel"></div><p id="status" role="status"></p></main><div class="dock"><img class="miniart" id="miniart" src="icon.png" alt=""><strong id="now" tabindex="0" role="button" aria-label="Expand player">Nothing playing</strong><br><input id="seek" type="range" min="0" max="100" value="0" aria-label="Seek"><div class="controls"><button id="shuffle">⤨</button><button id="prev">◀◀</button><button id="play" class="primary">▶</button><button id="next">▶▶</button><button id="repeat">↻</button></div><small id="clock">0:00 / 0:00</small></div><audio id="audio" preload="metadata"></audio><script src="app.js"></script><script src="advanced.js"></script><script src="youtube.js"></script><script src="premium.js"></script><script src="ultra.js"></script><script src="jam-qr.js"></script><script src="jam.js"></script><script src="smart.js"></script><script src="polish.js"></script><script src="discovery84.js"></script><script src="audius841.js"></script><script src="clean85.js"></script><script src="smart86.js"></script><script src="catalogue87.js"></script><script src="global89.js"></script><script src="lyrics90.js"></script><script src="audio91.js"></script><script src="dna92.js"></script><script src="dj93.js"></script><script src="mix94.js"></script><script src="providers95.js"></script><script src="connect96.js"></script><script src="design100.js"></script><script src="signature.js"></script><script src="lyrics101.js"></script><script src="performance105.js"></script><script src="ultimate109.js"></script><script src="dashboard110.js"></script><script src="experience111.js"></script><script src="playlist112.js"></script><script src="intelligence120.js"></script><script src="world122.js"></script><script src="music123.js"></script><script src="final130.js"></script><script src="background132.js"></script><script src="stream140.js"></script><script src="reliability141.js"></script><script src="intelligence142.js"></script><script src="playback143.js"></script><script src="discovery144.js"></script><script src="player145.js"></script><script src="free147.js"></script><script src="clean148.js"></script><script src="discovery149.js"></script><script src="premium150.js"></script><script src="taste151.js"></script><script src="ultimate170.js"></script><script src="features171.js"></script><script src="search175.js"></script><script src="pro175.js"></script><script src="audio177.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Musicify">
+  <meta name="theme-color" content="#1db954">
+  <meta name="description" content="Musicify - Your personal music player with offline playback">
+  <title>Musicify</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://api.audius.co">
+  <link rel="preconnect" href="https://api.jamendo.com">
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="mask-icon" href="/icons/icon.svg" color="#1db954">
+  <!-- Prevent pinch-to-zoom on iOS -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Main navigation -->
+    <nav class="main-nav" role="navigation" aria-label="Main navigation">
+      <div class="nav-tabs" role="tablist">
+        <button class="nav-tab active" role="tab" data-tab="home" aria-selected="true" aria-controls="home-panel">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-tab" role="tab" data-tab="charts" aria-selected="false" aria-controls="charts-panel">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+          <span class="nav-label">Charts</span>
+        </button>
+        <button class="nav-tab" role="tab" data-tab="library" aria-selected="false" aria-controls="library-panel">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          <span class="nav-label">Library</span>
+        </button>
+        <button class="nav-tab" role="tab" data-tab="search" aria-selected="false" aria-controls="search-panel">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+          <span class="nav-label">Search</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main content area -->
+    <main class="main-content" role="main">
+      <!-- Home Panel -->
+      <section id="home-panel" class="tab-panel active" role="tabpanel" aria-labelledby="home-tab">
+        <div class="scroll-container">
+          <header class="section-header">
+            <h1 class="page-title">Home</h1>
+            <button class="header-action" id="home-settings-btn" aria-label="Settings">
+              <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </button>
+          </header>
+
+          <!-- Continue Listening -->
+          <section class="home-section" id="continue-listening" aria-labelledby="continue-heading">
+            <div class="section-header-row">
+              <h2 id="continue-heading" class="section-title">Continue Listening</h2>
+              <button class="see-all-btn">See All</button>
+            </div>
+            <div class="carousel-container" role="list" aria-label="Continue listening">
+              <!-- Populated dynamically -->
+            </div>
+          </section>
+
+          <!-- Recently Played -->
+          <section class="home-section" id="recently-played" aria-labelledby="recent-heading">
+            <div class="section-header-row">
+              <h2 id="recent-heading" class="section-title">Recently Played</h2>
+              <button class="see-all-btn">See All</button>
+            </div>
+            <div class="grid-container" role="list" aria-label="Recently played">
+              <!-- Populated dynamically -->
+            </div>
+          </section>
+
+          <!-- Made For You -->
+          <section class="home-section" id="made-for-you" aria-labelledby="made-heading">
+            <div class="section-header-row">
+              <h2 id="made-heading" class="section-title">Made For You</h2>
+              <button class="see-all-btn">See All</button>
+            </div>
+            <div class="grid-container" role="list" aria-label="Made for you">
+              <!-- Populated dynamically -->
+            </div>
+          </section>
+
+          <!-- Daily Mixes -->
+          <section class="home-section" id="daily-mixes" aria-labelledby="daily-heading">
+            <div class="section-header-row">
+              <h2 id="daily-heading" class="section-title">Daily Mixes</h2>
+              <button class="see-all-btn">See All</button>
+            </div>
+            <div class="carousel-container" role="list" aria-label="Daily mixes">
+              <!-- Populated dynamically -->
+            </div>
+          </section>
+
+          <!-- Trending -->
+          <section class="home-section" id="trending" aria-labelledby="trending-heading">
+            <div class="section-header-row">
+              <h2 id="trending-heading" class="section-title">Trending Now</h2>
+              <button class="see-all-btn">See All</button>
+            </div>
+            <div class="grid-container" role="list" aria-label="Trending music">
+              <!-- Populated dynamically -->
+            </div>
+          </section>
+
+          <!-- Downloaded Music -->
+          <section class="home-section" id="downloaded-section" aria-labelledby="downloaded-heading">
+            <div class="section-header-row">
+              <h2 id="downloaded-heading" class="section-title">Downloaded Music</h2>
+              <button class="see-all-btn">See All</button>
+            </div>
+            <div class="grid-container" role="list" aria-label="Downloaded music">
+              <!-- Populated dynamically -->
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Charts Panel -->
+      <section id="charts-panel" class="tab-panel" role="tabpanel" aria-labelledby="charts-tab">
+        <div class="scroll-container">
+          <header class="section-header">
+            <h1 class="page-title">Charts</h1>
+          </header>
+          <div class="charts-tabs" role="tablist" aria-label="Chart categories">
+            <button class="chart-tab active" role="tab" data-chart="nepali" aria-selected="true">Nepali</button>
+            <button class="chart-tab" role="tab" data-chart="hindi" aria-selected="false">Hindi</button>
+            <button class="chart-tab" role="tab" data-chart="english" aria-selected="false">English</button>
+            <button class="chart-tab" role="tab" data-chart="trending" aria-selected="false">Trending</button>
+            <button class="chart-tab" role="tab" data-chart="artists" aria-selected="false">Artists</button>
+          </div>
+          <div class="grid-container" id="charts-grid" role="list" aria-label="Charts">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Library Panel -->
+      <section id="library-panel" class="tab-panel" role="tabpanel" aria-labelledby="library-tab">
+        <div class="scroll-container">
+          <header class="section-header">
+            <h1 class="page-title">Library</h1>
+            <button class="header-action" id="library-settings-btn" aria-label="Library Settings">
+              <svg viewBox="0 0 24 24" width="24" height="24"><path d="M20 7h-9"></path><path d="M15 17h-4"></path><path d="M8 7H3"></path><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6"></path></svg>
+            </button>
+          </header>
+          <div class="library-tabs" role="tablist" aria-label="Library categories">
+            <button class="library-tab active" role="tab" data-library="downloaded" aria-selected="true">Downloaded</button>
+            <button class="library-tab" role="tab" data-library="favorites" aria-selected="false">Favorites</button>
+            <button class="library-tab" role="tab" data-library="playlists" aria-selected="false">Playlists</button>
+            <button class="library-tab" role="tab" data-library="albums" aria-selected="false">Albums</button>
+            <button class="library-tab" role="tab" data-library="artists" aria-selected="false">Artists</button>
+            <button class="library-tab" role="tab" data-library="recent" aria-selected="false">Recent</button>
+            <button class="library-tab" role="tab" data-library="imported" aria-selected="false">Imported</button>
+            <button class="library-tab" role="tab" data-library="storage" aria-selected="false">Storage</button>
+          </div>
+          <div class="grid-container" id="library-grid" role="list" aria-label="Library content">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Search Panel -->
+      <section id="search-panel" class="tab-panel" role="tabpanel" aria-labelledby="search-tab">
+        <div class="scroll-container">
+          <header class="section-header">
+            <h1 class="page-title">Search</h1>
+          </header>
+          <div class="search-container">
+            <div class="search-input-wrapper">
+              <svg class="search-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+              <input type="search" class="search-input" placeholder="Search songs, artists, albums..." aria-label="Search music" autocomplete="off" spellcheck="false">
+              <button class="search-clear" aria-label="Clear search" hidden>
+                <svg viewBox="0 0 24 24" width="20" height="20"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+            </div>
+            <div class="search-suggestions" id="search-suggestions" role="listbox" aria-label="Search suggestions" hidden>
+              <!-- Populated dynamically -->
+            </div>
+            <div class="recent-searches" id="recent-searches" role="list" aria-label="Recent searches">
+              <!-- Populated dynamically -->
+            </div>
+            <div class="search-results" id="search-results" role="list" aria-label="Search results" hidden>
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mini Player -->
+    <div class="mini-player" id="mini-player" role="region" aria-label="Now playing" hidden>
+      <div class="mini-player-artwork">
+        <img id="mini-artwork" src="" alt="">
+        <div class="mini-playback-indicator" aria-hidden="true">
+          <div class="bars"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="mini-player-info">
+        <div class="mini-player-title" id="mini-title"></div>
+        <div class="mini-player-artist" id="mini-artist"></div>
+      </div>
+      <div class="mini-player-controls">
+        <button class="mini-btn" id="mini-shuffle" aria-label="Shuffle"><svg viewBox="0 0 24 24" width="20" height="20"><polyline points="16 3 21 3 21 8"></polyline><path d="M4 20L21 3"></path><polyline points="21 16 21 21 16 21"></polyline><path d="M15 15L4 4"></path></svg></button>
+        <button class="mini-btn" id="mini-prev" aria-label="Previous"><svg viewBox="0 0 24 24" width="20" height="20"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg></button>
+        <button class="mini-btn mini-play-btn" id="mini-play" aria-label="Play">
+          <svg class="play-icon" viewBox="0 0 24 24" width="24" height="24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <svg class="pause-icon" viewBox="0 0 24 24" width="24" height="24" hidden><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+        </button>
+        <button class="mini-btn" id="mini-next" aria-label="Next"><svg viewBox="0 0 24 24" width="20" height="20"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg></button>
+        <button class="mini-btn" id="mini-repeat" aria-label="Repeat"><svg viewBox="0 0 24 24" width="20" height="20"><polyline points="4 15 10 15 10 9"></polyline><path d="M12 3v6"></path><path d="M16 3l4 4-4 4"></path><polyline points="20 9 14 9 14 15"></polyline><path d="M12 21v-6"></path><path d="M8 21l-4-4 4-4"></path></svg></button>
+      </div>
+    </div>
+
+    <!-- Full Screen Player (Now Playing) -->
+    <div class="full-player" id="full-player" role="dialog" aria-modal="true" aria-label="Now playing" hidden>
+      <div class="full-player-backdrop"></div>
+      <div class="full-player-content">
+        <button class="full-player-close" id="full-player-close" aria-label="Close player">
+          <svg viewBox="0 0 24 24" width="24" height="24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        <div class="full-player-artwork">
+          <img id="full-artwork" src="" alt="">
+        </div>
+        <div class="full-player-info">
+          <div class="full-player-title" id="full-title"></div>
+          <div class="full-player-artist" id="full-artist"></div>
+          <div class="full-player-album" id="full-album"></div>
+        </div>
+        <div class="full-player-progress">
+          <div class="progress-bar" id="progress-bar" role="slider" aria-label="Playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="progress-fill" id="progress-fill"></div>
+            <div class="progress-handle" id="progress-handle"></div>
+          </div>
+          <div class="progress-time">
+            <span id="current-time">0:00</span>
+            <span id="total-time">0:00</span>
+          </div>
+        </div>
+        <div class="full-player-controls">
+          <button class="control-btn" id="full-shuffle" aria-label="Shuffle"><svg viewBox="0 0 24 24" width="24" height="24"><polyline points="16 3 21 3 21 8"></polyline><path d="M4 20L21 3"></path><polyline points="21 16 21 21 16 21"></polyline><path d="M15 15L4 4"></path></svg></button>
+          <button class="control-btn" id="full-repeat" aria-label="Repeat"><svg viewBox="0 0 24 24" width="24" height="24"><polyline points="4 15 10 15 10 9"></polyline><path d="M12 3v6"></path><path d="M16 3l4 4-4 4"></path><polyline points="20 9 14 9 14 15"></polyline><path d="M12 21v-6"></path><path d="M8 21l-4-4 4-4"></path></svg></button>
+          <button class="control-btn prev-btn" id="full-prev" aria-label="Previous"><svg viewBox="0 0 24 24" width="28" height="28"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg></button>
+          <button class="control-btn play-btn main-play-btn" id="full-play" aria-label="Play">
+            <svg class="play-icon" viewBox="0 0 24 24" width="40" height="40"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" width="40" height="40" hidden><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+          </button>
+          <button class="control-btn next-btn" id="full-next" aria-label="Next"><svg viewBox="0 0 24 24" width="28" height="28"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg></button>
+          <button class="control-btn" id="full-queue" aria-label="Queue"><svg viewBox="0 0 24 24" width="24" height="24"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg></button>
+        </div>
+        <div class="full-player-extras">
+          <button class="extra-btn" id="full-lyrics" aria-label="Lyrics"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg><span>Lyrics</span></button>
+          <button class="extra-btn" id="full-credits" aria-label="Song credits"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span>Credits</span></button>
+          <button class="extra-btn" id="full-sleep" aria-label="Sleep timer"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>Sleep</span></button>
+          <button class="extra-btn" id="full-eq" aria-label="Equalizer"><svg viewBox="0 0 24 24" width="24" height="24"><line x1="4" y1="19" x2="4" y2="9"></line><line x1="12" y1="19" x2="12" y2="5"></line><line x1="20" y1="19" x2="20" y2="13"></line></svg><span>EQ</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Queue Panel -->
+    <div class="queue-panel" id="queue-panel" role="dialog" aria-modal="true" aria-label="Up next" hidden>
+      <div class="queue-header">
+        <h2>Up Next</h2>
+        <button class="queue-close" id="queue-close" aria-label="Close queue"><svg viewBox="0 0 24 24" width="24" height="24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+      <div class="queue-content">
+        <div class="queue-current" role="listitem" aria-label="Currently playing">
+          <!-- Current track shown here -->
+        </div>
+        <div class="queue-list" id="queue-list" role="list" aria-label="Upcoming tracks">
+          <!-- Queue items populated dynamically -->
+        </div>
+      </div>
+      <div class="queue-footer">
+        <button class="queue-clear" id="queue-clear">Clear Queue</button>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <header class="modal-header">
+          <h2 id="settings-title">Settings</h2>
+          <button class="modal-close" id="settings-close" aria-label="Close settings"><svg viewBox="0 0 24 24" width="24" height="24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+        </header>
+        <div class="modal-body">
+          <nav class="settings-nav" role="tablist" aria-label="Settings categories">
+            <button class="settings-tab active" role="tab" data-settings="playback" aria-selected="true">Playback</button>
+            <button class="settings-tab" role="tab" data-settings="offline" aria-selected="false">Offline & Storage</button>
+            <button class="settings-tab" role="tab" data-settings="appearance" aria-selected="false">Appearance</button>
+            <button class="settings-tab" role="tab" data-settings="data" aria-selected="false">Data & Privacy</button>
+            <button class="settings-tab" role="tab" data-settings="about" aria-selected="false">About</button>
+          </nav>
+          <div class="settings-panels">
+            <!-- Playback Settings -->
+            <section class="settings-panel active" id="playback-settings" role="tabpanel" aria-labelledby="playback-tab">
+              <div class="settings-group">
+                <h3>Audio Quality</h3>
+                <div class="setting-item">
+                  <div class="setting-info">
+                    <span class="setting-label">Streaming Quality</span>
+                    <span class="setting-description">Higher quality uses more data</span>
+                  </div>
+                  <select class="setting-select" id="stream-quality">
+                    <option value="low">Low (64 kbps)</option>
+                    <option value="normal" selected>Normal (128 kbps)</option>
+                    <option value="high">High (256 kbps)</option>
+                    <option value="very-high">Very High (320 kbps)</option>
+                  </select>
+                </div>
+                <div class="setting-item">
+                  <div class="setting-info">
+                    <span class="setting-label">Download Quality</span>
+                    <span class="setting-description">Higher quality uses more storage</span>
+                  </div>
+                  <select class="setting-select" id="download-quality">
+                    <option value="normal">Normal (128 kbps)</option>
+                    <option value="high" selected>High (256 kbps)</option>
+                    <option value="very-high">Very High (320 kbps)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="settings-group">
+                <h3>Playback Behavior</h3>
+                <div class="setting-item toggle-item">
+                  <div class="setting-info">
+                    <span class="setting-label">Crossfade</span>
+                    <span class="setting-description">Smooth transition between songs</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="crossfade-enabled">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="setting-item" id="crossfade-duration-container" hidden>
+                  <div class="setting-info">
+                    <span class="setting-label">Crossfade Duration</span>
+                  </div>
+                  <input type="range" class="setting-slider" id="crossfade-duration" min="1" max="12" value="5" step="1">
+                  <span class="slider-value" id="crossfade-value">5s</span>
+                </div>
+                <div class="setting-item toggle-item">
+                  <div class="setting-info">
+                    <span class="setting-label">Gapless Playback</span>
+                    <span class="setting-description">Seamless playback for albums (where supported)</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="gapless-enabled" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="setting-item toggle-item">
+                  <div class="setting-info">
+                    <span class="setting-label">Auto-play Next</span>
+                    <span class="setting-description">Automatically play next track in queue</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="autoplay-enabled" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="setting-item toggle-item">
+                  <div class="setting-info">
+                    <span class="setting-label">Background Playback</span>
+                    <span class="setting-description">Continue playing when app is minimized</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="background-enabled" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="setting-item toggle-item">
+                  <div class="setting-info">
+                    <span class="setting-label">Lock Screen Controls</span>
+                    <span class="setting-description">Show playback controls on lock screen</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="lockscreen-enabled" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </section>
+
+            <!-- Offline & Storage Settings -->
+            <section class="settings-panel" id="offline-settings" role="tabpanel" aria-labelledby="offline-tab">
+              <div class="storage-info" id="storage-info">
+                <div class="storage-bar">
+                  <div class="storage-fill" id="storage-fill"></div>
+                </div>
+                <div class="storage-text">
+                  <span id="storage-used">0 MB</span> of <span id="storage-total">0 MB</span> used
+                </div>
+              </div>
+              <div class="settings-group">
+                <h3>Download Management</h3>
+                <div class="setting-item toggle-item">
+                  <div class="setting-info">
+                    <span class="setting-label">Download Over WiFi Only</span>
+                    <span class="setting-description">Prevent cellular data usage for downloads</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="wifi-only-downloads" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="setting-item toggle-item">
+                  <div class="setting-info">
+                    <span class="setting-label">Auto-download Favorites</span>
+                    <span class="setting-description">Automatically download favorited tracks</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="auto-download-favorites">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="setting-item toggle-item">
+                  <div class="setting-info">
+                    <span class="setting-label">Offline Mode</span>
+                    <span class="setting-description">Only play downloaded music</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="offline-mode">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+              <div class="settings-group">
+                <h3>Storage Management</h3>
+                <button class="btn btn-secondary" id="clear-cache-btn">Clear Cache</button>
+                <button class="btn btn-danger" id="clear-all-downloads-btn">Remove All Downloads</button>
+              </div>
+            </section>
+
+            <!-- Appearance Settings -->
+            <section class="settings-panel" id="appearance-settings" role="tabpanel" aria-labelledby="appearance-tab">
+              <div class="settings-group">
+                <h3>Theme</h3>
+                <div class="setting-item">
+                  <div class="setting-info">
+                    <span class="setting-label">Color Theme</span>
+                  </div>
+                  <div class="theme-options">
+                    <button class="theme-option active" data-theme="dark" aria-pressed="true">
+                      <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2"></path><path d="M12 21v2"></path><path d="M4.22 4.22l1.42 1.42"></path><path d="M18.36 18.36l1.42 1.42"></path><path d="M1 12h2"></path><path d="M21 12h2"></path><path d="M4.22 19.78l1.42-1.42"></path><path d="M18.36 5.64l1.42-1.42"></path></svg>
+                      <span>Dark</span>
+                    </button>
+                    <button class="theme-option" data-theme="light" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2"></path><path d="M12 21v2"></path><path d="M4.22 4.22l1.42 1.42"></path><path d="M18.36 18.36l1.42 1.42"></path><path d="M1 12h2"></path><path d="M21 12h2"></path><path d="M4.22 19.78l1.42-1.42"></path><path d="M18.36 5.64l1.42-1.42"></path></svg>
+                      <span>Light</span>
+                    </button>
+                    <button class="theme-option" data-theme="system" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" width="24" height="24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>
+                      <span>System</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="setting-item toggle-item">
+                  <div class="setting-info">
+                    <span class="setting-label">Dynamic Colors</span>
+                    <span class="setting-description">Adapt colors from album artwork</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="dynamic-colors" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="setting-item toggle-item">
+                  <div class="setting-info">
+                    <span class="setting-label">Reduced Motion</span>
+                    <span class="setting-description">Minimize animations</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="reduced-motion">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </section>
+
+            <!-- Data & Privacy Settings -->
+            <section class="settings-panel" id="data-settings" role="tabpanel" aria-labelledby="data-tab">
+              <div class="settings-group">
+                <h3>Data Management</h3>
+                <button class="btn btn-secondary" id="export-library-btn">Export Library</button>
+                <button class="btn btn-secondary" id="import-library-btn">Import Library</button>
+                <input type="file" id="import-file" accept=".json" hidden>
+              </div>
+              <div class="settings-group">
+                <h3>Privacy</h3>
+                <div class="setting-item toggle-item">
+                  <div class="setting-info">
+                    <span class="setting-label">Listening History</span>
+                    <span class="setting-description">Track what you've played</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="history-enabled" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="setting-item toggle-item">
+                  <div class="setting-info">
+                    <span class="setting-label">Analytics</span>
+                    <span class="setting-description">Help improve the app (anonymous)</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="analytics-enabled">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </section>
+
+            <!-- About Settings -->
+            <section class="settings-panel" id="about-settings" role="tabpanel" aria-labelledby="about-tab">
+              <div class="settings-group">
+                <h3>About Musicify</h3>
+                <div class="about-info">
+                  <div class="app-icon-large">
+                    <svg viewBox="0 0 24 24" width="48" height="48"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"></path><path d="M12 6v6l4 2"></path></svg>
+                  </div>
+                  <h4>Musicify</h4>
+                  <p class="version">Version 2.0.0</p>
+                  <p class="description">A beautiful, reliable music player with offline playback</p>
+                </div>
+              </div>
+              <div class="settings-group">
+                <h3>Music Sources</h3>
+                <ul class="source-list">
+                  <li><strong>Audius</strong> - Decentralized music streaming</li>
+                  <li><strong>Jamendo</strong> - Independent artists</li>
+                  <li><strong>Local Files</strong> - Your imported music</li>
+                </ul>
+              </div>
+              <div class="settings-group">
+                <h3>Legal</h3>
+                <button class="btn-link" id="privacy-policy-btn">Privacy Policy</button>
+                <button class="btn-link" id="terms-btn">Terms of Service</button>
+                <button class="btn-link" id="licenses-btn">Open Source Licenses</button>
+              </div>
+              <div class="settings-group">
+                <h3>Debug</h3>
+                <button class="btn btn-secondary" id="debug-log-btn">View Debug Log</button>
+                <button class="btn btn-secondary" id="reset-app-btn">Reset App</button>
+              </div>
+            </section>
+          </div>
+        </div>
+    </div>
+
+    <!-- Lyrics Modal -->
+    <div class="modal" id="lyrics-modal" role="dialog" aria-modal="true" aria-labelledby="lyrics-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-content modal-full">
+        <header class="modal-header">
+          <h2 id="lyrics-title">Lyrics</h2>
+          <button class="modal-close" id="lyrics-close" aria-label="Close lyrics"><svg viewBox="0 0 24 24" width="24" height="24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+        </header>
+        <div class="modal-body">
+          <div class="lyrics-content" id="lyrics-content">
+            <div class="lyrics-loading">Loading lyrics...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Credits Modal -->
+    <div class="modal" id="credits-modal" role="dialog" aria-modal="true" aria-labelledby="credits-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <header class="modal-header">
+          <h2 id="credits-title">Song Credits</h2>
+          <button class="modal-close" id="credits-close" aria-label="Close credits"><svg viewBox="0 0 24 24" width="24" height="24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+        </header>
+        <div class="modal-body">
+          <div class="credits-content" id="credits-content">
+            <div class="credits-loading">Loading credits...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sleep Timer Modal -->
+    <div class="modal" id="sleep-modal" role="dialog" aria-modal="true" aria-labelledby="sleep-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-content modal-small">
+        <header class="modal-header">
+          <h2 id="sleep-title">Sleep Timer</h2>
+          <button class="modal-close" id="sleep-close" aria-label="Close sleep timer"><svg viewBox="0 0 24 24" width="24" height="24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+        </header>
+        <div class="modal-body">
+          <div class="sleep-options">
+            <button class="sleep-option" data-minutes="15">15 minutes</button>
+            <button class="sleep-option" data-minutes="30">30 minutes</button>
+            <button class="sleep-option" data-minutes="45">45 minutes</button>
+            <button class="sleep-option" data-minutes="60">1 hour</button>
+            <button class="sleep-option" data-minutes="90">1.5 hours</button>
+            <button class="sleep-option" data-minutes="120">2 hours</button>
+            <button class="sleep-option sleep-custom" id="sleep-custom-btn">Custom...</button>
+          </div>
+          <div class="sleep-custom-input" hidden>
+            <input type="number" id="sleep-custom-minutes" min="1" max="480" placeholder="Minutes">
+            <button class="btn btn-primary" id="sleep-set-custom">Set Timer</button>
+          </div>
+          <div class="sleep-active" hidden>
+            <p class="sleep-timer-text">Sleep timer active: <span id="sleep-remaining">30:00</span></p>
+            <button class="btn btn-danger" id="sleep-cancel">Cancel Timer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EQ Modal -->
+    <div class="modal" id="eq-modal" role="dialog" aria-modal="true" aria-labelledby="eq-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-content modal-small">
+        <header class="modal-header">
+          <h2 id="eq-title">Equalizer</h2>
+          <button class="modal-close" id="eq-close" aria-label="Close equalizer"><svg viewBox="0 0 24 24" width="24" height="24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+        </header>
+        <div class="modal-body">
+          <div class="eq-presets">
+            <button class="eq-preset active" data-preset="flat">Flat</button>
+            <button class="eq-preset" data-preset="bass">Bass Boost</button>
+            <button class="eq-preset" data-preset="treble">Treble Boost</button>
+            <button class="eq-preset" data-preset="vocal">Vocal</button>
+            <button class="eq-preset" data-preset="rock">Rock</button>
+            <button class="eq-preset" data-preset="electronic">Electronic</button>
+            <button class="eq-preset" data-preset="classical">Classical</button>
+            <button class="eq-preset" data-preset="custom">Custom</button>
+          </div>
+          <div class="eq-bands" id="eq-bands">
+            <!-- 10-band EQ sliders -->
+          </div>
+          <div class="eq-actions">
+            <button class="btn btn-secondary" id="eq-reset">Reset</button>
+            <button class="btn btn-primary" id="eq-save">Save Custom</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Import Music Modal -->
+    <div class="modal" id="import-modal" role="dialog" aria-modal="true" aria-labelledby="import-title" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-content modal-medium">
+        <header class="modal-header">
+          <h2 id="import-title">Import Music</h2>
+          <button class="modal-close" id="import-close" aria-label="Close import"><svg viewBox="0 0 24 24" width="24" height="24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+        </header>
+        <div class="modal-body">
+          <div class="import-dropzone" id="import-dropzone">
+            <svg viewBox="0 0 24 24" width="48" height="48"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <p>Drag & drop audio files here</p>
+            <p class="dropzone-hint">or click to browse</p>
+            <input type="file" id="import-files" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus" multiple hidden>
+          </div>
+          <div class="import-progress" id="import-progress" hidden>
+            <div class="import-file-info">
+              <span class="import-filename" id="import-filename"></span>
+              <span class="import-status" id="import-status"></span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="import-progress-fill"></div>
+            </div>
+            <p class="import-summary" id="import-summary"></p>
+          </div>
+          <div class="import-results" id="import-results" hidden>
+            <h3>Import Complete</h3>
+            <p id="import-results-text"></p>
+            <button class="btn btn-primary" id="import-done">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container" role="status" aria-live="polite"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay" hidden>
+      <div class="loading-spinner"></div>
+      <p id="loading-text">Loading...</p>
+    </div>
+
+    <!-- Module Scripts -->
+    <script type="module" src="/js/app.js"></script>
+
+    <!-- Register Service Worker -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('SW registered:', reg.scope))
+            .catch(err => console.error('SW registration failed:', err));
+        });
+      }
+    </script>
+  </div>
+</body>
+</html>

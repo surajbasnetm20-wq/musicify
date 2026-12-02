@@ -1,0 +1,4 @@
+// Bounded Audius recovery; never manufacture content-node signatures.
+const audiusBases181=['https://api.audius.co/v1','https://discoveryprovider.audius.co/v1'];
+function audiusURL181(id,base,resolve=false){const u=new URL(base+'/tracks/'+encodeURIComponent(id)+'/stream');u.searchParams.set('app_name','Musicify');if(resolve)u.searchParams.set('no_redirect','true');return u.href;}
+async function resolveAudius181(id,base,fetcher=fetch){const c=new AbortController();const timer=setTimeout(()=>c.abort(),7000);try{const r=await fetcher(audiusURL181(id,base,true),{signal:c.signal,cache:'no-store',credentials:'omit'});if(!r.ok){const e=new Error('HTTP '+r.status);e.code=r.status;throw e;}const j=await r.json();const u=new URL(j.data);if(u.protocol!=='https:'||u.username||u.password)throw Error('Invalid stream URL');return u.href;}finally{clearTimeout(timer);}}

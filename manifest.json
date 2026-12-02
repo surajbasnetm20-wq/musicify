@@ -1,6 +1,6 @@
 {
-  "name": "Musicify",
-  "short_name": "Musicify",
+  "name": "Musicify Pro Preview",
+  "short_name": "Musicify Pro",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#101311",

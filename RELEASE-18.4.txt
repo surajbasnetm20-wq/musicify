@@ -1,0 +1,5 @@
+Musicify 18.4.0 preview — fresh Audius metadata and advertised validator mirrors.
+Updated audius181.js, offline180.js, intelligence142.js, version.json, sw.js.
+No storage schema, manifest identity, or Jamendo changes. No SDK dependency.
+Syntax checks and mocked resolver tests passed; live browser/iPhone playback not tested here.
+Deploy to the same preview branch and origin; do not clear site data.
